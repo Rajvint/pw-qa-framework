@@ -1,0 +1,43 @@
+{
+  "name": "pw-qa-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript multi-app test framework (Sauce Demo, TodoMVC, Restful-Booker)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui-*",
+    "test:api": "playwright test --project=api-*",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:saucedemo": "cross-env APP=saucedemo playwright test",
+    "test:todomvc": "cross-env APP=todomvc playwright test",
+    "test:restful-booker": "cross-env APP=restful-booker playwright test",
+    "test:demo": "cross-env SLOWMO=800 playwright test --project=ui-*",
+    "test:reliability": "playwright test --repeat-each=5 --workers=4",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-playwright": "^2.12.2",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "zod": "^4.6.7"
+  }
+}
